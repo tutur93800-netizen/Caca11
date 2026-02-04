@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine 💕</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(circle at top, #ffb6d5, #ff5fa2, #ff2d78);
+  font-family: "Poppins", sans-serif;
+  overflow: hidden;
+  color: white;
+}
+
+/* 🌟 Fond animé avec cœurs */
+.bg-heart {
+  position: fixed;
+  font-size: 20px;
+  opacity: 0.6;
+  animation: float 8s linear infinite;
+}
+
+@keyframes float {
+  from {
+    transform: translateY(100vh) scale(0.5);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(-10vh) scale(1.5);
+    opacity: 1;
+  }
+}
+
+.container {
+  text-align: center;
+  transition: all 0.6s ease;
+  z-index: 2;
+}
+
+h1 {
+  font-family: "Pacifico", cursive;
+  font-size: 3rem;
+  text-shadow: 0 0 20px rgba(255,255,255,0.6);
+  margin-bottom: 25px;
+}
+
+img.gif {
+  width: 220px;
+  margin-bottom: 15px;
+  border-radius: 20px;
+  box-shadow: 0 0 30px rgba(255,255,255,0.4);
+}
+
+.buttons-zone {
+  position: relative;
+  width: 420px;
+  height: 200px;
+  margin: 0 auto;
+}
+
+button {
+  border: none;
+  padding: 14px 34px;
+  font-size: 1.2rem;
+  border-radius: 40px;
+  cursor: pointer;
+  transition: transform 0.2s ease, left 0.2s ease, top 0.2s ease;
+  font-family: "Poppins", sans-serif;
+}
+
+#yesBtn {
+  background: linear-gradient(135deg, #ff00aa, #ff66cc);
+  color: white;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-70%, -50%) scale(1);
+  box-shadow: 0 0 20px rgba(255,0,170,0.8);
+  animation: glow 1.5s infinite alternate;
+}
+
+@keyframes glow {
+  from { box-shadow: 0 0 15px rgba(255,0,170,0.6); }
+  to { box-shadow: 0 0 35px rgba(255,0,170,1); }
+}
+
+#noBtn {
+  background: #cccccc;
+  color: black;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(20%, -50%);
+}
+
+.hint {
+  font-size: 0.9rem;
+  color: #ffe6f0;
+  margin-top: 12px;
+}
+
+/* 🎬 Animation page 2 */
+.page2 {
+  animation: cinemaZoom 1s ease forwards;
+}
+
+@keyframes cinemaZoom {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* 💓 Explosion de cœurs */
+.heart {
+  position: fixed;
+  font-size: 26px;
+  animation: explode 1.6s ease forwards;
+  pointer-events: none;
+}
+
+@keyframes explode {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--x), var(--y)) scale(2);
+    opacity: 0;
+  }
+}
+
+/* 💖 Pluie de cœurs */
+.rain-heart {
+  position: fixed;
+  font-size: 18px;
+  animation: rain 4s linear forwards;
+  pointer-events: none;
+}
+
+@keyframes rain {
+  from {
+    transform: translateY(-10vh);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(110vh);
+    opacity: 0;
+  }
+}
+
+.bottom-text {
+  position: fixed;
+  bottom: 15px;
+  width: 100%;
+  text-align: center;
+  font-size: 0.95rem;
+  color: #fff;
+  opacity: 0.85;
+}
+</style>
+</head>
+<body>
+
+<div class="container" id="page1">
+  <img class="gif" src="https://media.giphy.com/media/9L2jv0dxLr6qcFJ3y4/giphy.gif" alt="gif">
+
+  <h1>Rithusha will you be my Valentine 💕?</h1>
+
+  <div class="buttons-zone" id="zone">
+    <button id="yesBtn">YES</button>
+    <button id="noBtn">NO</button>
+  </div>
+
+  <div class="hint">( Essaye seulement d'appuyer sur no 👿 )</div>
+</div>
+
+<!-- 🎵 Musique romantique -->
+<audio id="music" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const zone = document.getElementById("zone");
+const music = document.getElementById("music");
+
+let scale = 1;
+
+// 😈 bouton NO qui fuit partout (mais reste visible)
+function moveNoButton() {
+  const w = window.innerWidth - noBtn.offsetWidth - 20;
+  const h = window.innerHeight - noBtn.offsetHeight - 20;
+
+  const x = Math.random() * w;
+  const y = Math.random() * h;
+
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+
+  // YES devient énorme 💥
+  scale += 0.4;
+  yesBtn.style.transform = `translate(-70%, -50%) scale(${scale})`;
+}
+
+noBtn.addEventListener("mouseenter", moveNoButton);
+noBtn.addEventListener("click", moveNoButton);
+
+// 💓 Explosion de cœurs
+function heartsExplosion() {
+  for (let i = 0; i < 30; i++) {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerText = "💓";
+
+    const x = (Math.random() - 0.5) * 400 + "px";
+    const y = (Math.random() - 0.5) * 400 + "px";
+
+    heart.style.left = "50%";
+    heart.style.top = "50%";
+    heart.style.setProperty("--x", x);
+    heart.style.setProperty("--y", y);
+
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 1600);
+  }
+}
+
+// 💖 pluie de cœurs continue
+function heartRain() {
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "rain-heart";
+    heart.innerText = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = 14 + Math.random() * 20 + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 4000);
+  }, 200);
+}
+
+// 💕 bouton YES -> scène finale cinéma
+yesBtn.addEventListener("click", () => {
+  music.play();
+  heartsExplosion();
+  heartRain();
+
+  setTimeout(() => {
+    document.body.innerHTML = `
+      <div class="container page2">
+        <img class="gif" src="https://media.giphy.com/media/9gxfhHTN1gpYtXzpop/giphy.gif" alt="gif">
+        <h1 style="font-size:4rem;">SHE SAID YES 🥳💕</h1>
+      </div>
+      <div class="bottom-text">(je savais que t’allais dire oui 🫣💕)</div>
+    `;
+  }, 700);
+});
+
+// 🌟 Cœurs en fond (cinéma)
+function backgroundHearts() {
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "bg-heart";
+    heart.innerText = "💗";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = 10 + Math.random() * 25 + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 8000);
+  }, 500);
+}
+
+backgroundHearts();
+</script>
+
+</body>
+</html>
